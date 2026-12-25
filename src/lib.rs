@@ -12,6 +12,10 @@
 //!   preserved. See [`merge::merge_ini`].
 //! * Filtering of an INI file based on a rule set
 
+// Needed for nougat proc macros, which is used by lending_iterator
+// Workaround for https://github.com/danielhenrymantilla/nougat.rs/issues/18
+#![allow(uncommon_codepoints)]
+
 /// Re-export keyring
 #[cfg(feature = "keyring")]
 pub use keyring;
