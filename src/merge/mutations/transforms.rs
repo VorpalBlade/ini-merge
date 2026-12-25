@@ -154,7 +154,8 @@ impl Transformer for TransformUnsortedLists {
                     ))?
                     .split(self.separator)
                     .collect();
-                // If the sets are equal, return the target line to minimise uneeded diffs
+                // If the sets are equal, return the target line to minimise
+                // uneeded diffs
                 if ss == ts {
                     Ok(TransformerAction::Line(tval.raw.into()))
                 } else {

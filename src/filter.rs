@@ -112,7 +112,8 @@ pub(crate) fn filter(input: &mut Loader, actions: &FilterActions) -> Vec<String>
 
                 match actions.find_section_action(name) {
                     Some(FilterAction::Remove) => (),
-                    // For sections, replace all the values in the section, not the section itself.
+                    // For sections, replace all the values in the section, not
+                    // the section itself.
                     Some(FilterAction::Replace(_)) => state.push_pending(raw.into()),
                     None => state.push_pending(raw.into()),
                 }

@@ -138,9 +138,10 @@ impl MergeState {
             None => {
                 match source {
                     Some(val) => self.result.push(val.raw().into()),
-                    // PANIC safety: In all cases were we are called with action pass, we should
-                    // have a source line. This invariant is upheld in MutationsBuilder when it
-                    // constructs forced_keys.
+                    // PANIC safety: In all cases were we are called with action
+                    // pass, we should have a source line. This invariant is
+                    // upheld in MutationsBuilder when it constructs
+                    // forced_keys.
                     None => panic!("This should never happen"),
                 }
             }
@@ -184,8 +185,8 @@ pub(crate) fn merge<'a>(
                 state.push_raw(raw.into());
             }
             ini_roundtrip::Item::Section { name, raw } => {
-                // Emit any pending source only lines. Can't be done in SectionEnd,
-                // since there can be keys before the first section.
+                // Emit any pending source only lines. Can't be done in
+                // SectionEnd, since there can be keys before the first section.
                 state.emit_non_target_lines(source, mutations);
                 // Bookkeeping
                 state.cur_section.clear();
@@ -198,8 +199,8 @@ pub(crate) fn merge<'a>(
                     Some(SectionAction::Ignore) => state.push_raw(raw.into()),
                     None if source.has_section(name) => state.push_raw(raw.into()),
                     // We cannot yet be sure that this section shouldn't exist.
-                    // It is possible that a key in this section is ignored, even
-                    // though the whole section is not.
+                    // It is possible that a key in this section is ignored,
+                    // even though the whole section is not.
                     None => state.pending_lines.push(raw.into()),
                     // We will definitely skip the section in this case.
                     Some(SectionAction::Delete) => (),
@@ -248,8 +249,8 @@ pub(crate) fn merge<'a>(
         .filter(|x| !state.seen_sections.contains(x.0))
         .map(|(section, raw)| (section, raw.to_owned()))
         .collect();
-    // Also handle forced keys from `set` directives for sections that don't exist
-    // anywhere.
+    // Also handle forced keys from `set` directives for sections that don't
+    // exist anywhere.
     unseen_sections.extend(
         mutations
             .forced_keys
@@ -261,9 +262,9 @@ pub(crate) fn merge<'a>(
     unseen_sections.sort_by_key(|e| e.0);
     for (section, raw) in unseen_sections {
         if section == crate::OUTSIDE_SECTION {
-            // This case is handled above by the Section case for the first section.
-            // For files with no sections, the emit_non_target_lines call at the end handles
-            // this.
+            // This case is handled above by the Section case for the first
+            // section. For files with no sections, the emit_non_target_lines
+            // call at the end handles this.
             continue;
         }
         match mutations.find_section_action(section) {
@@ -277,7 +278,7 @@ pub(crate) fn merge<'a>(
         state.seen_sections.insert(section.into());
         state.pending_lines.clear();
 
-        state.result.push(raw.clone());
+        state.result.push(raw);
         for (key, value) in source.section_entries(section) {
             let action = mutations.find_action(section, key);
             state.seen_keys.insert(key.to_string());

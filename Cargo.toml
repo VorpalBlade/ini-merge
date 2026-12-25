@@ -31,13 +31,13 @@ keyring = { version = "3.6.3", optional = true, default-features = false, featur
     "windows-native",
 ] }
 lending-iterator = { version = "0.1.7", default-features = false }
-log = { version = "0.4.33", default-features = false }
+log = { version = "0.4.35", default-features = false }
 ouroboros = { version = "0.18.5", default-features = false }
-regex = "1.13.1"
-thiserror = { version = "2.0.18", default-features = false }
+regex = "1.13.2"
+thiserror = { version = "2.0.24", default-features = false }
 
 [dev-dependencies]
-indoc = "2.0.7"
+indoc = "2.0.9"
 pretty_assertions = { version = "1.4.1", default-features = false, features = [
     "std",
 ] }
