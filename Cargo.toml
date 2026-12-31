@@ -8,7 +8,7 @@ keywords = ["config", "configuration", "ini", "merge"]
 license = "LGPL-3.0-only"
 name = "ini-merge"
 repository = "https://github.com/VorpalBlade/ini-merge"
-rust-version = "1.90.0"
+rust-version = "1.98.0"
 version = "0.7.0"
 
 [features]
@@ -19,14 +19,14 @@ default = ["keyring"]
 keyring = ["dep:keyring"]
 
 [dependencies]
-ini-roundtrip = "0.2.1"
+ini-roundtrip = "0.2.2"
 itertools = { version = "0.16.0", default-features = false }
 keyring = { version = "5.0.0-beta.1", optional = true, default-features = false, features = [
     "keychain",
     "dsecret",
     "windows",
 ] }
-lending-iterator = { version = "0.1.7", default-features = false }
+lending-iterator = { version = "0.1.9", default-features = false }
 log = { version = "0.4.35", default-features = false }
 ouroboros = { version = "0.18.5", default-features = false }
 regex = "1.13.2"
