@@ -366,6 +366,10 @@ mod keyring_transform {
             src: &InputData<'a>,
             tgt: &InputData<'a>,
         ) -> Result<TransformerAction<'a>, super::TransformerCallError> {
+            keyring::autoselect::ensure_default_store().map_err(|err| {
+                error!("Keyring error: {err}");
+                super::TransformerCallError::InvalidData("Keyring error")
+            })?;
             let password: Option<_> = {
                 match keyring::Entry::new(&self.service, &self.user) {
                     Ok(entry) => match entry.get_password() {
